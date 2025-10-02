@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="rgba(168, 85, 247, 0.5)" stroke="white" stroke-width="1"/></svg>') 10 10, auto;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #1a0033, #000033, #330033);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: brightness(0.6) saturate(1.2);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1) translateX(0); }
+            100% { transform: scale(1.1) translateX(-5%); }
+        }
+
+        /* Particles/Stars */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Enter Screen */
+        .enter-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+            transition: opacity 1s, visibility 1s;
+        }
+
+        .enter-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .enter-content {
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .enter-text {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #a855f7, #ec4899, #3b82f6, #a855f7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 3s ease infinite;
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+            margin-bottom: 20px;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Volume Control */
+        .volume-control {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .volume-control:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        .volume-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .volume-icon:hover {
+            color: #a855f7;
+        }
+
+        .volume-bar {
+            width: 100px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .volume-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            width: 25%;
+            transition: width 0.2s;
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Avatar */
+        .avatar-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #a855f7, #ec4899, #3b82f6);
+            padding: 4px;
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .avatar:hover {
+            animation: avatarGlitch 0.3s infinite;
+        }
+
+        @keyframes avatarGlitch {
+            0%, 100% {
+                transform: translate(0) scale(1);
+                filter: none;
+            }
+            10% {
+                transform: translate(-3px, 3px) scale(1.02);
+                filter: hue-rotate(90deg) saturate(2);
+            }
+            20% {
+                transform: translate(3px, -3px) scale(0.98);
+                filter: hue-rotate(180deg) saturate(2);
+            }
+            30% {
+                transform: translate(-2px, -2px) scale(1.01);
+                filter: hue-rotate(270deg) saturate(2);
+            }
+            40% {
+                transform: translate(2px, 2px) scale(0.99);
+                filter: hue-rotate(45deg) saturate(2);
+            }
+            50% {
+                transform: translate(-1px, 1px) scale(1.02);
+                filter: hue-rotate(135deg) saturate(2);
+            }
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Username */
+        .username {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #a855f7, #ec4899, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .username::before,
+        .username::after {
+            content: 'deadcode';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #a855f7, #ec4899, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+        }
+
+        .username:hover::before {
+            animation: glitchTextRed 0.3s infinite;
+            opacity: 0.8;
+            text-shadow: -2px 0 #ff0000;
+        }
+
+        .username:hover::after {
+            animation: glitchTextCyan 0.3s infinite;
+            opacity: 0.8;
+            text-shadow: 2px 0 #00ffff;
+        }
+
+        @keyframes glitchTextRed {
+            0%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+            10% { transform: translate(-3px, 2px); clip-path: inset(10% 0 80% 0); }
+            20% { transform: translate(2px, -1px); clip-path: inset(60% 0 30% 0); }
+            30% { transform: translate(-2px, 1px); clip-path: inset(20% 0 70% 0); }
+            40% { transform: translate(3px, -2px); clip-path: inset(50% 0 40% 0); }
+            50% { transform: translate(-1px, 2px); clip-path: inset(30% 0 60% 0); }
+        }
+
+        @keyframes glitchTextCyan {
+            0%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+            10% { transform: translate(3px, -2px); clip-path: inset(20% 0 70% 0); }
+            20% { transform: translate(-2px, 1px); clip-path: inset(70% 0 20% 0); }
+            30% { transform: translate(2px, -1px); clip-path: inset(40% 0 50% 0); }
+            40% { transform: translate(-3px, 2px); clip-path: inset(80% 0 10% 0); }
+            50% { transform: translate(1px, -2px); clip-path: inset(15% 0 75% 0); }
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.8)); }
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #9ca3af;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            transform: rotate(180deg);
+        }
+
+        /* Social Links */
+        .socials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px 25px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before,
+        .social-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            opacity: 0;
+            mix-blend-mode: screen;
+        }
+
+        .social-btn:hover::before {
+            animation: glitchRed 0.2s cubic-bezier(.25, .46, .45, .94) infinite;
+            background: #ff0000;
+            opacity: 0.8;
+        }
+
+        .social-btn:hover::after {
+            animation: glitchCyan 0.2s cubic-bezier(.25, .46, .45, .94) infinite;
+            background: #00ffff;
+            opacity: 0.8;
+        }
+
+        .social-btn:hover {
+            animation: glitchSkew 0.2s infinite;
+        }
+
+        .social-btn:hover .social-icon {
+            animation: iconGlitch 0.2s infinite;
+        }
+
+        @keyframes glitchRed {
+            0% {
+                transform: translate(0);
+                opacity: 0.8;
+            }
+            10% {
+                transform: translate(-5px, -2px);
+            }
+            20% {
+                transform: translate(-3px, 3px);
+            }
+            30% {
+                transform: translate(4px, -3px);
+            }
+            40% {
+                transform: translate(-2px, 2px);
+            }
+            50% {
+                transform: translate(3px, -4px);
+            }
+            60% {
+                transform: translate(-4px, 1px);
+            }
+            70% {
+                transform: translate(2px, -2px);
+            }
+            80% {
+                transform: translate(-1px, 3px);
+            }
+            90% {
+                transform: translate(3px, -1px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitchCyan {
+            0% {
+                transform: translate(0);
+                opacity: 0.8;
+            }
+            10% {
+                transform: translate(4px, 2px);
+            }
+            20% {
+                transform: translate(2px, -3px);
+            }
+            30% {
+                transform: translate(-3px, 4px);
+            }
+            40% {
+                transform: translate(3px, -2px);
+            }
+            50% {
+                transform: translate(-4px, 3px);
+            }
+            60% {
+                transform: translate(5px, -1px);
+            }
+            70% {
+                transform: translate(-2px, 3px);
+            }
+            80% {
+                transform: translate(2px, -4px);
+            }
+            90% {
+                transform: translate(-3px, 2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitchSkew {
+            0% {
+                transform: skew(0deg) translate(0);
+                filter: hue-rotate(0deg);
+            }
+            10% {
+                transform: skew(2deg, 1deg) translate(2px, 1px);
+                filter: hue-rotate(90deg);
+            }
+            20% {
+                transform: skew(-3deg, 2deg) translate(-1px, 2px);
+                filter: hue-rotate(180deg);
+            }
+            30% {
+                transform: skew(1deg, -2deg) translate(1px, -1px);
+                filter: hue-rotate(270deg);
+            }
+            40% {
+                transform: skew(-2deg, 1deg) translate(-2px, 2px);
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                transform: skew(3deg, -1deg) translate(1px, -2px);
+                filter: hue-rotate(45deg);
+            }
+            60% {
+                transform: skew(-1deg, 2deg) translate(-1px, 1px);
+                filter: hue-rotate(135deg);
+            }
+            70% {
+                transform: skew(2deg, -3deg) translate(2px, -1px);
+                filter: hue-rotate(225deg);
+            }
+            80% {
+                transform: skew(-3deg, 1deg) translate(-2px, 1px);
+                filter: hue-rotate(315deg);
+            }
+            90% {
+                transform: skew(1deg, 3deg) translate(1px, 2px);
+                filter: hue-rotate(90deg);
+            }
+            100% {
+                transform: skew(0deg) translate(0);
+                filter: hue-rotate(0deg);
+            }
+        }
+
+        @keyframes iconGlitch {
+            0%, 100% {
+                transform: translate(0) scale(1);
+                filter: drop-shadow(0 0 0 rgba(255,0,0,0));
+            }
+            25% {
+                transform: translate(-2px, 2px) scale(0.98);
+                filter: drop-shadow(2px -2px 0 rgba(255,0,0,0.8)) drop-shadow(-2px 2px 0 rgba(0,255,255,0.8));
+            }
+            50% {
+                transform: translate(2px, -2px) scale(1.02);
+                filter: drop-shadow(-2px 2px 0 rgba(255,0,0,0.8)) drop-shadow(2px -2px 0 rgba(0,255,255,0.8));
+            }
+            75% {
+                transform: translate(-1px, -1px) scale(0.99);
+                filter: drop-shadow(1px 1px 0 rgba(255,0,0,0.8)) drop-shadow(-1px -1px 0 rgba(0,255,255,0.8));
+            }
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Views Counter */
+        .views {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .enter-text {
+                font-size: 2.5rem;
+            }
+
+            .volume-control {
+                top: 15px;
+                left: 15px;
+                padding: 10px 15px;
+            }
+
+            .volume-bar {
+                width: 60px;
+            }
+
+            .music-bars {
+                bottom: 15px;
+                left: 15px;
+                height: 30px;
+            }
+
+            .bar {
+                width: 3px;
+            }
+
+            .profile-card {
+                padding: 40px 25px;
+            }
+
+            .avatar-container {
+                width: 140px;
+                height: 140px;
+            }
+
+            .avatar {
+                font-size: 60px;
+            }
+
+            .username {
+                font-size: 2rem;
+            }
+
+            .description {
+                font-size: 0.9rem;
+            }
+
+            .socials {
+                grid-template-columns: 1fr;
+            }
+
+            .social-btn {
+                padding: 12px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .enter-text {
+                font-size: 1.8rem;
+            }
+
+            .username {
+                font-size: 1.5rem;
+            }
+
+            .profile-card {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            z-index: 9998;
+            animation: scanlineMove 8s linear infinite;
+        }
+
+        @keyframes scanlineMove {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* VHS distortion */
+        .vhs-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: 
+                linear-gradient(
+                    rgba(18, 16, 16, 0) 50%, 
+                    rgba(0, 0, 0, 0.25) 50%
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255, 0, 0, 0.06),
+                    rgba(0, 255, 0, 0.02),
+                    rgba(0, 0, 255, 0.06)
+                );
+            background-size: 100% 2px, 3px 100%;
+            z-index: 9997;
+            animation: vhsDistort 0.1s infinite;
+        }
+
+        @keyframes vhsDistort {
+            0% {
+                transform: translate(0);
+            }
+            10% {
+                transform: translate(-1px, 0);
+            }
+            20% {
+                transform: translate(1px, 0);
+            }
+            30% {
+                transform: translate(0, 1px);
+            }
+            40% {
+                transform: translate(0, -1px);
+            }
+            50% {
+                transform: translate(0);
+            }
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Music visualizer bars */
+        .music-bars {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            gap: 4px;
+            align-items: flex-end;
+            height: 40px;
+            z-index: 100;
+        }
+
+        .bar {
+            width: 4px;
+            background: linear-gradient(to top, #a855f7, #ec4899);
+            border-radius: 2px;
+            animation: musicBar 0.8s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes musicBar {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scanlines -->
+    <div class="scanlines"></div>
+    
+    <!-- VHS Effect -->
+    <div class="vhs-effect"></div>
+
+    <!-- Background -->
+    <div class="background">
+        <video class="background-video" autoplay loop muted playsinline id="bgVideo">
+            <source src="https://r2.guns.lol/8d873b3c-9e51-41ec-b191-eac8e50d9dd4.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Enter Screen -->
+    <div class="enter-screen" id="enterScreen">
+        <div class="enter-content">
+            <div class="enter-text">click to enter...</div>
+        </div>
+    </div>
+
+
+
+    <!-- Volume Control -->
+    <div class="volume-control">
+        <svg class="volume-icon" id="volumeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <div class="volume-bar" id="volumeBar">
+            <div class="volume-fill" id="volumeFill"></div>
+        </div>
+    </div>
+
+    <!-- Music Visualizer -->
+    <div class="music-bars" id="musicBars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="profile-card">
+            <div class="avatar-container">
+                <div class="avatar-ring"></div>
+                <div class="avatar">
+                    <img src="https://cdn.pfps.gg/pfps/8390-dark-skeleton.png" alt="Avatar">
+                </div>
+            </div>
+
+            <h1 class="username">deadcode</h1>
+            <p class="description">
+                Lost in the void, searching for fragments of forgotten memories.
+            </p>
+
+            <div class="socials">
+                <a href="#" class="social-btn" onclick="return false;">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Generate snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.3;
+            document.body.appendChild(snowflake);
+            
+            setTimeout(() => snowflake.remove(), 8000);
+        }
+        
+        setInterval(createSnowflake, 300);
+
+        // Enter screen and audio
+        const enterScreen = document.getElementById('enterScreen');
+        const bgMusic = document.getElementById('bgMusic');
+        const bgVideo = document.getElementById('bgVideo');
+        const musicBars = document.getElementById('musicBars');
+
+        enterScreen.addEventListener('click', () => {
+            enterScreen.classList.add('hidden');
+            // Unmute and play the video with audio
+            bgVideo.muted = false;
+            bgVideo.volume = 0.15; // Set initial volume lower
+            bgVideo.play().catch(e => console.log('Video play failed:', e));
+            musicBars.style.display = 'flex';
+        });
+
+        // Volume control
+        const volumeIcon = document.getElementById('volumeIcon');
+        const volumeBar = document.getElementById('volumeBar');
+        const volumeFill = document.getElementById('volumeFill');
+        let currentVolume = 0.15; // Lower default volume
+
+        volumeIcon.addEventListener('click', () => {
+            if (bgVideo.volume > 0) {
+                bgVideo.volume = 0;
+                bgVideo.muted = true;
+                volumeFill.style.width = '0%';
+                volumeIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            } else {
+                bgVideo.volume = currentVolume;
+                bgVideo.muted = false;
+                volumeFill.style.width = (currentVolume * 100) + '%';
+                volumeIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+            }
+        });
+
+        volumeBar.addEventListener('click', (e) => {
+            const rect = volumeBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            currentVolume = Math.max(0, Math.min(1, percent));
+            bgVideo.volume = currentVolume;
+            volumeFill.style.width = (currentVolume * 100) + '%';
+            
+            if (currentVolume > 0) {
+                bgVideo.muted = false;
+            } else {
+                bgVideo.muted = true;
+            }
+        });
+
+        // Animate view count
+        let views = 0;
+        const targetViews = 247;
+        const viewCount = document.getElementById('viewCount');
+        
+        const interval = setInterval(() => {
+            views += Math.ceil(targetViews / 50);
+            if (views >= targetViews) {
+                views = targetViews;
+                clearInterval(interval);
+            }
+            if (viewCount) viewCount.textContent = views;
+        }, 30);
+
+        // Mouse trail effect
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.style.position = 'fixed';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            trail.style.width = '5px';
+            trail.style.height = '5px';
+            trail.style.borderRadius = '50%';
+            trail.style.background = 'rgba(168, 85, 247, 0.5)';
+            trail.style.pointerEvents = 'none';
+            trail.style.zIndex = '9999';
+            trail.style.animation = 'fadeOut 1s forwards';
+            document.body.appendChild(trail);
+            
+            setTimeout(() => trail.remove(), 1000);
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to { opacity: 0; transform: scale(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
